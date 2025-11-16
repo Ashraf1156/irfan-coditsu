@@ -1,0 +1,344 @@
+import { useState } from 'react';
+import { Button } from './ui/button';
+import { BookOpen, Building2, Briefcase, Code } from 'lucide-react';
+
+interface CoursesSectionProps {
+  onNavigate: (page: string) => void;
+}
+
+export function CoursesSection({ onNavigate }: CoursesSectionProps) {
+  const [activeTab, setActiveTab] = useState<'interview' | 'product' | 'service' | 'coding'>('interview');
+  const [showAllInterview, setShowAllInterview] = useState(false);
+  const [showAllProduct, setShowAllProduct] = useState(false);
+  const [showAllService, setShowAllService] = useState(false);
+  const [showAllCoding, setShowAllCoding] = useState(false);
+
+  const interviewPrepCourses = [
+    'Aptitude',
+    'HR Preparation',
+    'Resume Prep',
+    'Puzzles',
+    'Interview Experience (Service Based)',
+    'Interview Experience (Product Based)',
+    'Group Discussion',
+  ];
+
+  const productBasedCompanies = [
+    'Goldman Sachs',
+    'Adobe',
+    'Bosch',
+    'Cisco',
+    'ZOHO',
+    'Gainsight',
+    'Vuram',
+    'Nalsoft',
+    'Oracle',
+    'NTT Data',
+  ];
+
+  const serviceBasedCompanies = [
+    'TCS NQT/Ninja',
+    'TCS Digital',
+    'TCS Prime',
+    'Wipro',
+    'Cognizant',
+    'TCS ITP',
+    'IBM',
+    'Tata Elxsi',
+    'Deloitte',
+    'Accenture',
+    'Persistent',
+    'Infosys SP and DSE',
+    'Reliance Jio',
+    'ZS Associates',
+    'Josh Technologies',
+    'InfyTQ',
+    'DXC',
+    'HSBC',
+    'MindTree',
+    'mPhasis',
+    'Cognizant GenC Next',
+    'Infosys',
+    'Tech Mahindra',
+    'Hexaware',
+    'HCL',
+    'LTI',
+    'Capgemini',
+  ];
+
+  const codingCourses = [
+    'Top 100 codes on C',
+    'Top 100 codes on C++',
+    'Top 100 codes on Java',
+    'Top 100 codes on Python',
+  ];
+
+  // Show 12 items initially (3 rows × 4 columns on xl screens)
+  const ITEMS_PER_VIEW = 12;
+  
+  const displayedInterviewCourses = showAllInterview ? interviewPrepCourses : interviewPrepCourses.slice(0, ITEMS_PER_VIEW);
+  const displayedProductCompanies = showAllProduct ? productBasedCompanies : productBasedCompanies.slice(0, ITEMS_PER_VIEW);
+  const displayedServiceCompanies = showAllService ? serviceBasedCompanies : serviceBasedCompanies.slice(0, ITEMS_PER_VIEW);
+  const displayedCodingCourses = showAllCoding ? codingCourses : codingCourses.slice(0, ITEMS_PER_VIEW);
+
+  return (
+    <div className="space-y-8">
+      {/* Tabs */}
+      <div className="flex flex-wrap justify-center gap-4">
+        <button
+          onClick={() => setActiveTab('interview')}
+          className={`flex items-center gap-2 px-6 py-3 rounded-xl transition-all ${
+            activeTab === 'interview'
+              ? 'bg-primary text-primary-foreground shadow-lg'
+              : 'bg-card border border-border text-foreground hover:border-primary/50'
+          }`}
+        >
+          <BookOpen size={20} />
+          <span className="font-medium">Interview Preparation</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('product')}
+          className={`flex items-center gap-2 px-6 py-3 rounded-xl transition-all ${
+            activeTab === 'product'
+              ? 'bg-primary text-primary-foreground shadow-lg'
+              : 'bg-card border border-border text-foreground hover:border-primary/50'
+          }`}
+        >
+          <Building2 size={20} />
+          <span className="font-medium">Companies(Product Based)</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('service')}
+          className={`flex items-center gap-2 px-6 py-3 rounded-xl transition-all ${
+            activeTab === 'service'
+              ? 'bg-primary text-primary-foreground shadow-lg'
+              : 'bg-card border border-border text-foreground hover:border-primary/50'
+          }`}
+        >
+          <Briefcase size={20} />
+          <span className="font-medium">Companies(Service Based)</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('coding')}
+          className={`flex items-center gap-2 px-6 py-3 rounded-xl transition-all ${
+            activeTab === 'coding'
+              ? 'bg-primary text-primary-foreground shadow-lg'
+              : 'bg-card border border-border text-foreground hover:border-primary/50'
+          }`}
+        >
+          <Code size={20} />
+          <span className="font-medium">Top 100 Codes</span>
+        </button>
+      </div>
+
+      {/* Content */}
+      <div className="bg-card border border-border rounded-2xl p-8">
+        {activeTab === 'interview' && (
+          <div>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+              <BookOpen className="text-primary" size={28} />
+              Interview Preparation
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {displayedInterviewCourses.map((course, index) => (
+                <button
+                  key={index}
+                  onClick={() => onNavigate('login')}
+                  className="bg-gradient-to-br from-card to-muted/50 border border-border rounded-xl p-4 text-left hover:border-primary/50 hover:shadow-lg transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
+                    <span className="font-medium group-hover:text-primary transition-colors">
+                      {course}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            
+            {!showAllInterview && interviewPrepCourses.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllInterview(true)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  View More ({interviewPrepCourses.length - ITEMS_PER_VIEW} more)
+                </Button>
+              </div>
+            )}
+            
+            {showAllInterview && interviewPrepCourses.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllInterview(false)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  Show Less
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'product' && (
+          <div>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+              <Building2 className="text-primary" size={28} />
+              Product Based Companies
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {displayedProductCompanies.map((company, index) => (
+                <button
+                  key={index}
+                  onClick={() => onNavigate('login')}
+                  className="bg-gradient-to-br from-card to-muted/50 border border-border rounded-xl p-4 text-left hover:border-primary/50 hover:shadow-lg transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
+                    <span className="font-medium group-hover:text-primary transition-colors">
+                      {company}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            
+            {!showAllProduct && productBasedCompanies.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllProduct(true)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  View More ({productBasedCompanies.length - ITEMS_PER_VIEW} more)
+                </Button>
+              </div>
+            )}
+            
+            {showAllProduct && productBasedCompanies.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllProduct(false)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  Show Less
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'service' && (
+          <div>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+              <Briefcase className="text-primary" size={28} />
+              Service Based Companies
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {displayedServiceCompanies.map((company, index) => (
+                <button
+                  key={index}
+                  onClick={() => onNavigate('login')}
+                  className="bg-gradient-to-br from-card to-muted/50 border border-border rounded-xl p-4 text-left hover:border-primary/50 hover:shadow-lg transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
+                    <span className="font-medium group-hover:text-primary transition-colors">
+                      {company}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            
+            {!showAllService && serviceBasedCompanies.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllService(true)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  View More ({serviceBasedCompanies.length - ITEMS_PER_VIEW} more)
+                </Button>
+              </div>
+            )}
+            
+            {showAllService && serviceBasedCompanies.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllService(false)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  Show Less
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'coding' && (
+          <div>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+              <Code className="text-primary" size={28} />
+              Top 100 Coding Problems
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {displayedCodingCourses.map((course, index) => (
+                <button
+                  key={index}
+                  onClick={() => onNavigate('login')}
+                  className="bg-gradient-to-br from-card to-muted/50 border border-border rounded-xl p-4 text-left hover:border-primary/50 hover:shadow-lg transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
+                    <span className="font-medium group-hover:text-primary transition-colors">
+                      {course}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            
+            {!showAllCoding && codingCourses.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllCoding(true)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  View More ({codingCourses.length - ITEMS_PER_VIEW} more)
+                </Button>
+              </div>
+            )}
+            
+            {showAllCoding && codingCourses.length > ITEMS_PER_VIEW && (
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => setShowAllCoding(false)}
+                  variant="outline"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                >
+                  Show Less
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="mt-8 text-center">
+          <Button
+            onClick={() => onNavigate('courses')}
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8"
+          >
+            View All Courses
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
